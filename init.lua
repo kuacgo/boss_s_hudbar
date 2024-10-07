@@ -35,6 +35,7 @@ local bosses_names = {
    {name = "livingnether:noodlemaster",tag = "Nood Lemaster",bar_size = 1000,bar_texture = "boss_bar"},
 ---- BALROG BOSS 
    {name = "mobs_balrog:balrog",tag = "Balrog",bar_size = 1000,bar_texture = "boss_bar_orange"},
+   {name = "lottmobs:balrog",tag = "Balrog",bar_size = 1000,bar_texture = "boss_bar_orange"}, -- Lord of the test
 ---- ETHREAL BOSSES
    {name = "ethereal_bosses:crazymushroom",tag = "Crazy Mushroom Boss",bar_size = 1100,bar_texture = "boss_bar"},
    {name = "ethereal_bosses:frostyqueen",tag = "Frosty Queen Boss" ,bar_size = 1500,bar_texture = "boss_bar_blue"},

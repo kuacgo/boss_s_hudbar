@@ -8,7 +8,7 @@
  - LICENSE : MIT
  - TEXTURE : CC-BY-4.0
  - depends = 
- - optional_depends = nssm,forgotten_monsters,ethereal_bosses,livingnether
+ - optional_depends = nssm,forgotten_monsters,ethereal_bosses,livingnether,lottmobs,dmobs
 
 ---
 
