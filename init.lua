@@ -9,7 +9,7 @@ local hud_boss_name = {}
 
 function boss_s_hudbar.add_boss(boss_id, boss_tag, hudbar_size,hudbar_texture)
     table.insert(bosses_names, {
-        name = boss_name,
+        name = boss_id,
         tag = boss_tag,
         bar_size = hudbar_size,
         bar_texture = hudbar_texture
