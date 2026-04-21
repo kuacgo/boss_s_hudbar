@@ -57,7 +57,7 @@ local function hudbar_bosses_update()
                             text = boss.bar_texture..".png",
                             number = health_bar,
                             text2 = boss.bar_texture.."_bg.png",
-                            item = boss.bar_size,
+                            item = health_bar,
                             name = "boss_health" ,
                             max = 0,
                         })                                                                    
@@ -68,7 +68,7 @@ local function hudbar_bosses_update()
                     else
                         hud_boss_name[pname] = hud_add(player, {
                             hud_elem_type = "text",
-                            position = {x=0.46, y=0.03},
+                            position = {x=0.47, y=0.03},
 			    offset = {x=50, y=50},
 			    scale = {x=0.5, y=0.5},
                             text = boss.tag,
