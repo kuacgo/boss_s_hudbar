@@ -17,6 +17,15 @@ function boss_s_hudbar.add_boss(boss_id, boss_tag, hudbar_size,hudbar_texture,hu
     })
 end
 
+local function hud_add(player, hud)
+	local hud_style = core.has_feature("hud_def_type_field")
+	if hud_style and hud["hud_elem_type"] then
+		hud["type"] = hud["hud_elem_type"]
+		hud["hud_elem_type"] = nil
+	end
+	return player:hud_add(hud)
+end
+
 -- ATUALIZAR HUD CASO O PLAYER ESTEJA PROXIMO AO BOSS : ============================
 local function hudbar_bosses_update()
     local players = core.get_connected_players()
@@ -33,17 +42,17 @@ local function hudbar_bosses_update()
                 if v_entity and v_entity.name == boss.name then
                     found = true
                     local health = v_entity.health
-                          health_bar = health / boss.bar_adj
+                    local health_bar = health / boss.bar_adj
 
                     if hud_boss[pname] then
                         player:hud_change(hud_boss[pname], "number", health_bar)
                     else
                                             
-                        hud_boss[pname] = player:hud_add({
+                        hud_boss[pname] = hud_add(player, {
                             hud_elem_type = "statbar",
-                            position = {x=0.33, y=0},
+                            position = {x=0.5, y=0},
 		            direction = 0,
-		            offset = {x=50, y=50},
+		            offset = {x=-250, y=50},
 		            size = {x= 1, y=15},    
                             text = boss.bar_texture..".png",
                             number = health_bar,
@@ -57,14 +66,14 @@ local function hudbar_bosses_update()
                     if hud_boss_name[pname] then
                         player:hud_change(hud_boss_name[pname], "text",boss.tag)
                     else
-                        hud_boss_name[pname] = player:hud_add({
+                        hud_boss_name[pname] = hud_add(player, {
                             hud_elem_type = "text",
                             position = {x=0.46, y=0.03},
 			    offset = {x=50, y=50},
 			    scale = {x=0.5, y=0.5},
                             text = boss.tag,
                             number = "0xFFFFFF",          
-                            size = {x = 1.0},
+                            size = {x = 1.0, y = 1.0},
                             style = 1 ,
                             name = "hud_boss_name",
                         })
